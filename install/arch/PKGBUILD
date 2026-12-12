@@ -1,0 +1,52 @@
+# Maintainer: Art <art@localhost>
+pkgname=cvplus
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Suite of 29 interactive OpenCV, DSP, Signal & ML parameter tuners with ready Python code output"
+arch=('any')
+url="https://github.com/OWNER/cvplus"
+license=('MIT')
+depends=('python' 'python-opencv' 'python-pillow' 'python-numpy' 'tk')
+optdepends=(
+    'python-scipy: exact scipy.signal / curve_fit backends'
+    'python-scikit-learn: sklearn clustering backends'
+    'python-soundfile: extended WAV/FLAC/OGG audio formats'
+    'ffmpeg: real-time multi-codec video comparison (MJPG/XVID/H264)'
+)
+source=()
+sha256sums=()
+
+package() {
+    local _root
+    _root="$(cd "${startdir}/../.." && pwd)"
+
+    install -d "${pkgdir}/usr/lib/cvplus/extra"
+    install -d "${pkgdir}/usr/bin"
+    install -d "${pkgdir}/usr/share/applications"
+    install -d "${pkgdir}/usr/share/doc/${pkgname}"
+
+    install -m644 "${_root}/_common.py" \
+                  "${_root}/canny.py" \
+                  "${_root}/hsv_picker.py" \
+                  "${_root}/шпора.py" \
+                  "${pkgdir}/usr/lib/cvplus/"
+    install -m755 "${_root}/main.py" "${pkgdir}/usr/lib/cvplus/main.py"
+
+    if [[ -f "${_root}/road.jpg" ]]; then
+        install -m644 "${_root}/road.jpg" "${pkgdir}/usr/lib/cvplus/road.jpg"
+    fi
+
+    install -m644 "${_root}/extra/"*.py "${pkgdir}/usr/lib/cvplus/extra/"
+    install -m644 "${_root}/install/deb/cvplus.desktop" \
+                  "${pkgdir}/usr/share/applications/cvplus.desktop"
+
+    if [[ -f "${_root}/README.md" ]]; then
+        install -m644 "${_root}/README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+    fi
+
+    cat > "${pkgdir}/usr/bin/cvplus" <<'EOF'
+#!/usr/bin/env bash
+exec python3 /usr/lib/cvplus/main.py "$@"
+EOF
+    chmod 755 "${pkgdir}/usr/bin/cvplus"
+}

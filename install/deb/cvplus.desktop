@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=cv+ Parameter Tuners
+Name[ru]=cv+ Подборщики параметров
+Comment=29 interactive OpenCV, Audio, Signal & ML parameter tuners
+Comment[ru]=29 интерактивных утилит подбора параметров OpenCV, звука, сигналов и ML
+Exec=cvplus %F
+Terminal=false
+Categories=Graphics;Science;ImageProcessing;Development;
+Keywords=OpenCV;HSV;Canny;Threshold;DSP;FFT;Python;
+StartupNotify=true

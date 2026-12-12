@@ -1,0 +1,18 @@
+pkgbase = cvplus
+	pkgdesc = Suite of 29 interactive OpenCV, DSP, Signal & ML parameter tuners with ready Python code output
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/OWNER/cvplus
+	arch = any
+	license = MIT
+	depends = python
+	depends = python-opencv
+	depends = python-pillow
+	depends = python-numpy
+	depends = tk
+	optdepends = python-scipy: exact scipy.signal / curve_fit backends
+	optdepends = python-scikit-learn: sklearn clustering backends
+	optdepends = python-soundfile: extended WAV/FLAC/OGG audio formats
+	optdepends = ffmpeg: real-time multi-codec video comparison (MJPG/XVID/H264)
+
+pkgname = cvplus

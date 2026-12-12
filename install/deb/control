@@ -1,0 +1,14 @@
+Package: cvplus
+Version: 1.0.0
+Section: graphics
+Priority: optional
+Architecture: all
+Maintainer: Art <art@localhost>
+Depends: python3 (>= 3.10), python3-opencv, python3-pil, python3-pil.imagetk, python3-numpy, python3-tk
+Recommends: python3-scipy, python3-sklearn, python3-soundfile, ffmpeg
+Description: Interactive OpenCV, DSP & ML parameter tuners with ready Python code export
+ cv+ is a lightweight desktop suite of 29 interactive Tkinter parameter
+ pickers (HSV ROI Picker, Canny Viewer, Threshold, Morphology, Hough,
+ Stereo SGBM, Optical Flow, Butterworth Audio Filter, Curve Fit, Peak Finder,
+ Cluster Visualizer, PCA/t-SNE and more) that print ready-to-paste Python
+ snippets upon closing.
